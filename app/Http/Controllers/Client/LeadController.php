@@ -8,8 +8,8 @@ use App\Models\Lead;
 use App\Models\University;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class LeadController extends Controller
 {
@@ -111,7 +111,7 @@ class LeadController extends Controller
             'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
             'district' => ['nullable', Rule::in(self::BANGLADESH_DISTRICTS)],
             'highest_education' => ['nullable', Rule::in(self::EDUCATION_QUALIFICATIONS)],
-            'highest_education_passing_year' => ['nullable', 'integer', 'between:1950,' . now()->year],
+            'highest_education_passing_year' => ['nullable', 'integer', 'between:1950,'.now()->year],
             'english_proficiency' => ['required', Rule::in(self::ENGLISH_PROFICIENCIES)],
         ]);
 
@@ -137,7 +137,7 @@ class LeadController extends Controller
             'desired_university_id' => ['nullable', 'integer', Rule::exists('universities', 'id')->where('is_active', true)],
             'desired_level' => ['nullable', 'string', 'max:40'],
             'preferred_intake' => ['nullable', 'string', 'max:20'],
-            'source' => ['required', Rule::in(['landing', 'destination', 'university', 'program', 'contact'])],
+            'source' => ['required', Rule::in(['landing', 'destination', 'university', 'program', 'contact', 'study-guide'])],
             'message' => [$request->input('source') === 'contact' ? 'required' : 'nullable', 'string', 'max:2000'],
         ]);
 

@@ -97,6 +97,68 @@
         placeholder="Short description...">{{ $v('description') }}</textarea>
 </div>
 
+@php
+    $countryGuideDefaults = array_replace(
+        config('study_destinations.defaults.guide_content', []),
+        $country ? config('study_destinations.' . $country->slug . '.guide_content', []) : []
+    );
+    $guideContent = old('study_guide_content', array_replace($countryGuideDefaults, $country?->study_guide_content ?? []));
+    $guideValue = fn ($key) => is_array($guideContent) ? ($guideContent[$key] ?? '') : '';
+    $guideFields = [
+        'overview' => ['Destination overview', 'A clear introduction for Bangladeshi students.'],
+        'study_options' => ['Study options and popular courses', 'Explain study levels, pathways and subjects students commonly consider.'],
+        'eligibility' => ['Admission eligibility and documents', 'List academic requirements and documents. Note that requirements vary by institution and program.'],
+        'english_requirements' => ['English language requirements', 'Add accepted tests and current score ranges only after verifying institution rules.'],
+        'costs' => ['Tuition and living costs', 'Show currency, time period, typical ranges and what is included. Mark estimates clearly.'],
+        'scholarships' => ['Scholarships and funding', 'Add named opportunities, eligibility, award, intake and deadline where verified.'],
+        'visa' => ['Student visa overview', 'Summarise the process and documents, then link to the official immigration source below.'],
+        'student_work' => ['Work during study', 'Explain current work conditions and link to an official source.'],
+        'post_study' => ['Options after graduation', 'Describe current graduate routes or explain where students can verify eligibility.'],
+        'intake_timeline' => ['Intakes and application timeline', 'List intake months and practical milestones. Use dates only when confirmed.'],
+    ];
+@endphp
+
+<section class="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5" aria-labelledby="country-guide-fields">
+    <div>
+        <h2 id="country-guide-fields" class="text-lg font-semibold text-slate-900">Destination guide content</h2>
+        <p class="mt-1 max-w-3xl text-sm leading-6 text-slate-600">These fields build the public “Study in [country]” guide. Add verified, Bangladesh-specific information. Leave a field empty until its details are checked; empty sections will show a short, useful prompt instead of unsupported claims.</p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+        @foreach ($guideFields as $key => [$label, $help])
+            <div>
+                <label for="guide-{{ $key }}" class="text-sm font-medium text-slate-800">{{ $label }}</label>
+                <p class="mt-1 text-xs leading-5 text-slate-500">{{ $help }}</p>
+                <textarea id="guide-{{ $key }}" name="study_guide_content[{{ $key }}]" rows="5" maxlength="8000"
+                    class="mt-2 w-full rounded-xl border-slate-200 text-sm leading-6 focus:border-emerald-500 focus:ring-emerald-500">{{ $guideValue($key) }}</textarea>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+        <div>
+            <label for="guide-faqs" class="text-sm font-medium text-slate-800">Frequently asked questions</label>
+            <p class="mt-1 text-xs leading-5 text-slate-500">One FAQ per line, using <code>Question | Answer</code>. Example: “When should I apply? | Start checking deadlines 8–12 months ahead; confirm the university deadline.”</p>
+            <textarea id="guide-faqs" name="study_guide_content[faqs]" rows="8" maxlength="20000"
+                class="mt-2 w-full rounded-xl border-slate-200 text-sm leading-6 focus:border-emerald-500 focus:ring-emerald-500">{{ $guideValue('faqs') }}</textarea>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label for="guide-sources" class="text-sm font-medium text-slate-800">Official sources</label>
+                <p class="mt-1 text-xs leading-5 text-slate-500">One source per line, using <code>Source name | https://...</code>. Only secure HTTPS links are displayed.</p>
+                <textarea id="guide-sources" name="study_guide_content[official_sources]" rows="5" maxlength="10000"
+                    class="mt-2 w-full rounded-xl border-slate-200 text-sm leading-6 focus:border-emerald-500 focus:ring-emerald-500">{{ $guideValue('official_sources') }}</textarea>
+            </div>
+            <div>
+                <label for="guide-reviewed" class="text-sm font-medium text-slate-800">Last verified date</label>
+                <input id="guide-reviewed" type="date" name="study_guide_content[last_reviewed]" value="{{ $guideValue('last_reviewed') }}"
+                    class="mt-2 w-full rounded-xl border-slate-200 text-sm focus:border-emerald-500 focus:ring-emerald-500">
+                <p class="mt-1 text-xs leading-5 text-slate-500">Shown on the public guide so visitors can tell when details were last checked.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
         <label class="text-sm font-medium">Meta Title</label>

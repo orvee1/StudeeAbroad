@@ -4,20 +4,29 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\ContentReviewController;
 use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\HomeSlideController;
+use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\StudyResourceController;
 use App\Http\Controllers\Admin\SuccessStoryController as AdminSuccessStoryController;
 use App\Http\Controllers\Admin\UniversityController;
 use App\Http\Controllers\Admin\UniversityMediaController;
 use App\Http\Controllers\Admin\UniversityProgramController;
+use App\Http\Controllers\Client\BangladeshGuideController;
+use App\Http\Controllers\Client\DestinationComparisonController;
+use App\Http\Controllers\Client\EventController;
 use App\Http\Controllers\Client\HomeController;
 use App\Http\Controllers\Client\LeadController;
+use App\Http\Controllers\Client\ProgramComparisonController;
 use App\Http\Controllers\Client\ProgramSearchController;
 use App\Http\Controllers\Client\PublicCatalogController;
 use App\Http\Controllers\Client\PublicSuccessStoryController;
-use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Client\ScholarshipFinderController;
+use App\Http\Controllers\Client\StudyGuideController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Student\SearchController;
 use App\Http\Controllers\Student\StudentDashboardController;
@@ -25,6 +34,14 @@ use App\Http\Controllers\Student\SuccessStoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/study-guide', StudyGuideController::class)->name('study-guide');
+Route::get('/compare-destinations', DestinationComparisonController::class)->name('destinations.compare');
+Route::get('/scholarships', ScholarshipFinderController::class)->name('scholarships.index');
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('events.show');
+Route::post('/events/{event:slug}/register', [EventController::class, 'register'])->middleware('throttle:5,1')->name('events.register');
+Route::get('/bangladesh-student-guides', [BangladeshGuideController::class, 'index'])->name('bd-guides.index');
+Route::get('/bangladesh-student-guides/{slug}', [BangladeshGuideController::class, 'show'])->name('bd-guides.show');
 Route::view('/contact', 'client.contact')->name('contact');
 
 Route::get('/destinations/{country:slug}', [PublicCatalogController::class, 'country'])->name('public.destinations.show');
@@ -33,6 +50,7 @@ Route::get('/universities/{university:slug}/programs/{program:slug}', [PublicCat
     ->scopeBindings()
     ->name('public.programs.show');
 Route::get('/programs', [ProgramSearchController::class, 'index'])->name('public.programs.index');
+Route::get('/compare-programs', ProgramComparisonController::class)->name('public.programs.compare');
 Route::get('/success-stories/{success_story}', [PublicSuccessStoryController::class, 'show'])->name('public.success_stories.show');
 Route::get('/success-stories/{success_story}/documents/{media}', [PublicSuccessStoryController::class, 'media'])->name('public.success_stories.media');
 Route::post('/enquiries/start', [LeadController::class, 'start'])->middleware('throttle:5,1')->name('enquiries.start');
@@ -49,6 +67,7 @@ Route::middleware(['auth'])->group(function () {
         if (auth()->user()->isAdmin()) {
             return redirect()->route('dashboard');
         }
+
         return redirect()->route('student.dashboard');
     })->name('dashboard');
 
@@ -78,6 +97,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('admin.profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('admin.profile.destroy');
 
+    Route::get('content-reviews', [ContentReviewController::class, 'index'])->name('admin.content_reviews.index');
+    Route::put('content-reviews/{type}/{key}', [ContentReviewController::class, 'update'])->name('admin.content_reviews.update');
+
+    Route::get('study-resources', [StudyResourceController::class, 'index'])->name('study_resources.index');
+    Route::get('study-resources/create', [StudyResourceController::class, 'create'])->name('study_resources.create');
+    Route::post('study-resources', [StudyResourceController::class, 'store'])->name('study_resources.store');
+    Route::get('study-resources/{study_resource}/edit', [StudyResourceController::class, 'edit'])->name('study_resources.edit');
+    Route::put('study-resources/{study_resource}', [StudyResourceController::class, 'update'])->name('study_resources.update');
+    Route::delete('study-resources/{study_resource}', [StudyResourceController::class, 'destroy'])->name('study_resources.destroy');
+
     Route::get('/leads', [AdminLeadController::class, 'index'])->name('leads.index');
     Route::patch('/leads/{lead}', [AdminLeadController::class, 'update'])->name('leads.update');
 
@@ -88,6 +117,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('home-slides/{home_slide}/edit', [HomeSlideController::class, 'edit'])->name('home_slides.edit');
     Route::put('home-slides/{home_slide}', [HomeSlideController::class, 'update'])->name('home_slides.update');
     Route::delete('home-slides/{home_slide}', [HomeSlideController::class, 'destroy'])->name('home_slides.destroy');
+
+    // Events and community activity
+    Route::get('events', [AdminEventController::class, 'index'])->name('admin.events.index');
+    Route::get('events/create', [AdminEventController::class, 'create'])->name('admin.events.create');
+    Route::post('events', [AdminEventController::class, 'store'])->name('admin.events.store');
+    Route::get('events/{event}/registrations.csv', [AdminEventController::class, 'exportRegistrations'])->name('admin.events.registrations.export');
+    Route::get('events/{event}/registrations', [AdminEventController::class, 'registrations'])->name('admin.events.registrations');
+    Route::get('events/{event}/edit', [AdminEventController::class, 'edit'])->name('admin.events.edit');
+    Route::put('events/{event}', [AdminEventController::class, 'update'])->name('admin.events.update');
+    Route::delete('events/{event}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
 
     // Students
     Route::get('students', [StudentController::class, 'index'])->name('students.index');
@@ -168,4 +207,4 @@ Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/api/states', [SearchController::class, 'states'])->name('api.states');
 Route::get('/api/cities', [SearchController::class, 'cities'])->name('api.cities');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

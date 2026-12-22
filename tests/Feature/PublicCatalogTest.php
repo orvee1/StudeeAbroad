@@ -19,16 +19,16 @@ class PublicCatalogTest extends TestCase
     {
         [$country, $university, $program] = $this->createCatalog();
 
-        $this->get('/destinations/' . $country->slug)
+        $this->get('/destinations/'.$country->slug)
             ->assertOk()
             ->assertSee('Canada');
 
-        $this->get('/universities/' . $university->slug)
+        $this->get('/universities/'.$university->slug)
             ->assertOk()
             ->assertSee('Northstar University')
             ->assertSee('Computer Science');
 
-        $this->get('/universities/' . $university->slug . '/programs/' . $program->slug)
+        $this->get('/universities/'.$university->slug.'/programs/'.$program->slug)
             ->assertOk()
             ->assertSee('Bachelor of Computer Science')
             ->assertSee('Northstar University');
@@ -47,6 +47,35 @@ class PublicCatalogTest extends TestCase
             ->assertOk()
             ->assertDontSee($program->title)
             ->assertSee('No programs match those filters');
+    }
+
+    public function test_programs_can_be_saved_and_compared_side_by_side(): void
+    {
+        [, , $program] = $this->createCatalog();
+
+        $this->get('/programs')
+            ->assertOk()
+            ->assertSee('Add to shortlist')
+            ->assertSee('Compare');
+
+        $this->get('/compare-programs?'.http_build_query(['programs' => [$program->id]]))
+            ->assertOk()
+            ->assertSee('Selected program comparison')
+            ->assertSee($program->title)
+            ->assertSee('Northstar University')
+            ->assertSee('CAD 18,000')
+            ->assertSee('22,000')
+            ->assertSee('September');
+    }
+
+    public function test_program_directory_header_renders_brand_and_navigation(): void
+    {
+        $this->get('/programs')
+            ->assertOk()
+            ->assertSee('aria-label="Program navigation"', false)
+            ->assertSee('EXFREELANCE logo')
+            ->assertSee('Universities')
+            ->assertSee('Compare');
     }
 
     public function test_semester_tuition_is_displayed_and_annualized_for_program_search(): void
@@ -71,7 +100,7 @@ class PublicCatalogTest extends TestCase
             ->assertOk()
             ->assertDontSee($program->title);
 
-        $this->get('/universities/' . $university->slug . '/programs/' . $program->slug)
+        $this->get('/universities/'.$university->slug.'/programs/'.$program->slug)
             ->assertOk()
             ->assertSee('Annual tuition estimate')
             ->assertSee('CAD 20,000–24,000')
@@ -83,11 +112,11 @@ class PublicCatalogTest extends TestCase
     {
         [$country, $university] = $this->createCatalog();
 
-        $this->get('/search?country_id=' . $country->id)
+        $this->get('/search?country_id='.$country->id)
             ->assertOk()
             ->assertSee($university->name)
             ->assertSee('View university')
-            ->assertSee('/universities/' . $university->slug);
+            ->assertSee('/universities/'.$university->slug);
     }
 
     public function test_public_guidance_request_is_saved_for_admin_follow_up(): void

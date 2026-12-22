@@ -22,6 +22,7 @@
                 <a href="{{ route('home') }}#destinations" class="home-nav-link">Destinations</a>
                 <a href="{{ route('home') }}#universities" class="home-nav-link">Universities</a>
                 <a href="{{ route('public.programs.index') }}" class="home-nav-link">Programs</a>
+                <a href="{{ route('study-guide') }}" class="home-nav-link">Study guide</a>
                 <a href="{{ route('home') }}#stories" class="home-nav-link">Student stories</a>
                 <a href="{{ route('contact') }}" aria-current="page" class="home-nav-link">Contact us</a>
             </nav>
@@ -43,6 +44,7 @@
                 <a @click="open = false" href="{{ route('home') }}#destinations" class="home-nav-link">Destinations</a>
                 <a @click="open = false" href="{{ route('home') }}#universities" class="home-nav-link">Universities</a>
                 <a @click="open = false" href="{{ route('public.programs.index') }}" class="home-nav-link">Programs</a>
+                <a @click="open = false" href="{{ route('study-guide') }}" class="home-nav-link">Study guide</a>
                 <a @click="open = false" href="{{ route('home') }}#stories" class="home-nav-link">Student stories</a>
                 <a @click="open = false" href="{{ route('contact') }}" aria-current="page" class="home-nav-link">Contact us</a>
                 <div class="mt-3 flex gap-3 border-t border-[#ebe4d9] pt-3">

@@ -11,7 +11,7 @@ class EnquiryController extends Controller
     {
         $user = auth()->user();
         $enquiries = Lead::query()
-            ->where('email', $user->email)
+            ->whereRaw('LOWER(email) = ?', [mb_strtolower($user->email)])
             ->with(['desiredCountry:id,name,slug', 'desiredUniversity:id,name,slug'])
             ->latest()
             ->paginate(10);

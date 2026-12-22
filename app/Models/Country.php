@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,8 +13,9 @@ class Country extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'is_active'  => 'boolean',
+        'is_active' => 'boolean',
         'sort_order' => 'integer',
+        'study_guide_content' => 'array',
     ];
 
     public function scopeActive($query)
@@ -29,5 +31,10 @@ class Country extends Model
     public function universities()
     {
         return $this->hasMany(University::class, 'country_id');
+    }
+
+    public function guideReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'destination');
     }
 }

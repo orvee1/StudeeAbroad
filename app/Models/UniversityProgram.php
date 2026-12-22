@@ -28,4 +28,14 @@ class UniversityProgram extends Model
     {
         return $this->belongsTo(University::class, 'university_id');
     }
+
+    public function infoReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'program');
+    }
+
+    public function costReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'program_cost');
+    }
 }

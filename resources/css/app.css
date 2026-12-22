@@ -318,9 +318,69 @@
     transform: scaleX(1);
 }
 
+/* The guide illustration highlights each journey step in sequence. */
+.brand-theme .guide-orbit-marker {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 0.75rem;
+    background: rgb(20 43 74 / 92%);
+    padding: 0.55rem 0.7rem;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgb(0 0 0 / 18%);
+    animation: study-guide-highlight 5s ease-in-out infinite;
+}
+
+.brand-theme .guide-orbit-marker--two { animation-delay: 1s; }
+.brand-theme .guide-orbit-marker--three { animation-delay: 2s; }
+.brand-theme .guide-orbit-marker--four { animation-delay: 3s; }
+.brand-theme .guide-orbit-marker--five { animation-delay: 4s; }
+
+@keyframes study-guide-highlight {
+    0%, 16%, 100% { border-color: rgb(255 255 255 / 16%); background: rgb(20 43 74 / 92%); }
+    8% { border-color: #ffb15e; background: #0757a6; box-shadow: 0 0 0 4px rgb(255 177 94 / 17%), 0 10px 22px rgb(0 0 0 / 22%); }
+}
+
+.brand-theme .journey-step {
+    position: relative;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.brand-theme .journey-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -22px rgb(7 87 166 / 38%);
+}
+
+.brand-theme .study-explainer-step {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.brand-theme .study-explainer-step:hover {
+    transform: translateY(-2px);
+    border-color: #9fc2e0;
+    box-shadow: 0 12px 24px -20px rgb(7 87 166 / 42%);
+}
+
+.brand-theme .study-explainer-orbit--playing .study-explainer-orbit-ring {
+    animation: study-explainer-orbit 4s ease-in-out infinite;
+}
+
+@keyframes study-explainer-orbit {
+    0%, 100% { transform: scale(0.84) rotate(0deg); opacity: 0.55; }
+    50% { transform: scale(1.08) rotate(90deg); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .brand-theme .home-nav-link,
-    .brand-theme .home-nav-link::after {
+    .brand-theme .home-nav-link::after,
+    .brand-theme .guide-orbit-marker,
+    .brand-theme .journey-step,
+    .brand-theme .study-explainer-step {
         transition: none;
     }
+
+    .brand-theme .guide-orbit-marker,
+    .brand-theme .study-explainer-orbit--playing .study-explainer-orbit-ring { animation: none; }
 }

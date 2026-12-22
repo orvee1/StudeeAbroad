@@ -6,10 +6,24 @@
     <meta name="description" content="Search international university programs by destination, degree level, subject, tuition and intake.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body id="top" class="brand-theme bg-[#fbf9f4] font-sans text-[#183b36] antialiased">
-    <header class="border-b border-[#e8e5db] bg-white"><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"><a href="{{ route('home') }}" class="flex items-center gap-3"><x-brand-mark size="h-16 w-64" wrapper-class="rounded-lg ring-0 bg-transparent" /><span><strong class="block text-sm">{{ config('app.name', 'EXFREELANCE') }}</strong><span class="text-xs text-[#819087]">Your study-abroad guide</span></span></a><nav class="flex items-center gap-4 text-sm"><a href="{{ route('search') }}" class="hidden font-semibold text-[#52665f] sm:inline">Universities</a>@auth<a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="rounded-xl bg-[#174f46] px-4 py-2.5 font-semibold text-white">Dashboard</a>@else<a href="{{ route('login') }}" class="font-semibold text-[#52665f]">Log in</a>@endauth</nav></div></header>
+<body id="top" x-data class="brand-theme bg-[#fbf9f4] font-sans text-[#183b36] antialiased">
+    <header class="sticky top-0 z-40 border-b border-[#e8e5db] bg-white">
+        <div class="mx-auto flex min-h-20 w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
+                <x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" />
+            </a>
+            <nav class="ml-auto flex flex-wrap items-center justify-end gap-3 text-sm font-semibold sm:gap-5" aria-label="Program navigation">
+                <a href="{{ route('search') }}" class="text-[#52665f] transition hover:text-[#174f46]">Universities</a>
+                <a href="{{ route('public.programs.compare') }}" x-bind:href="$store.programShortlist.compareUrl('{{ route('public.programs.compare', [], false) }}')" class="rounded-xl border border-[#cfe0d7] px-3 py-2 text-[#174f46] transition hover:bg-[#f3f8f2]">Compare <span x-text="$store.programShortlist.items.length + ' / 3'"></span></a>
+                @auth
+                    <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="rounded-xl bg-[#174f46] px-4 py-2.5 text-white">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="text-[#52665f] transition hover:text-[#174f46]">Log in</a>
+                @endauth
+            </nav>
+        </div>
+    </header>
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <nav class="text-sm text-[#819087]" aria-label="Breadcrumb"><a href="{{ route('home') }}" class="hover:text-[#174f46]">Home</a><span class="mx-2">/</span><span>Programs</span></nav>
         <div class="mt-6 max-w-3xl"><p class="text-xs font-bold uppercase tracking-[.16em] text-[#b96748]">Find your subject</p><h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Explore study programs</h1><p class="mt-4 text-base leading-7 text-[#687871]">Compare degree level, destination, tuition and intake using programs currently listed in our university directory.</p></div>
         <div class="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_1fr]">
             <aside class="rounded-2xl border border-[#e6e5dc] bg-white p-5 lg:sticky lg:top-24"><div class="flex items-center justify-between"><div><h2 class="font-bold">Filters</h2><p class="mt-1 text-xs text-[#819087]">Narrow your options</p></div><a href="{{ route('public.programs.index') }}" class="text-xs font-bold text-[#174f46]">Reset</a></div>
@@ -27,7 +41,14 @@
             <section aria-labelledby="program-results-heading"><div class="flex flex-col gap-2 border-b border-[#e5e5dc] pb-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm text-[#819087]">Program directory</p><h2 id="program-results-heading" class="mt-1 text-2xl font-semibold">{{ number_format($programs->total()) }} {{ Str::plural('program', $programs->total()) }} found</h2></div><p class="text-xs text-[#819087]">Page {{ $programs->currentPage() }} of {{ max(1, $programs->lastPage()) }}</p></div>
                 <div class="mt-5 space-y-3">
                     @forelse($programs as $program)
-                        <a href="{{ route('public.programs.show', ['university' => $program->university->slug, 'program' => $program->slug]) }}" class="group block rounded-2xl border border-[#e6e5dc] bg-white p-5 transition hover:border-[#b8cabb] hover:shadow-md sm:p-6">
+                        @php
+                            $annualMin = $program->tuition_per_year_min ?? ($program->tuition_per_semester_min !== null && $program->semesters_per_year ? $program->tuition_per_semester_min * $program->semesters_per_year : null);
+                            $annualMax = $program->tuition_per_year_max ?? ($program->tuition_per_semester_max !== null && $program->semesters_per_year ? $program->tuition_per_semester_max * $program->semesters_per_year : null);
+                            $shortlistData = ['id' => $program->id, 'title' => $program->title, 'university' => $program->university->name, 'country' => $program->university->country?->name, 'level' => $program->level, 'field' => $program->field, 'duration' => $program->duration_months, 'language' => $program->language, 'currency' => $program->university->country?->currency, 'tuitionMin' => $annualMin, 'tuitionMax' => $annualMax, 'intakes' => $program->intake_months ?? [], 'url' => route('public.programs.show', ['university' => $program->university->slug, 'program' => $program->slug])];
+                        @endphp
+                        <article class="rounded-2xl border border-[#e6e5dc] bg-white transition hover:border-[#b8cabb] hover:shadow-md">
+                        @if ($annualMin !== null || $annualMax !== null || $program->tuition_per_semester_min !== null || $program->tuition_per_semester_max !== null)<div class="px-5 pt-3 sm:px-6"><x-content-provenance :review="$program->costReview" compact class="text-xs leading-5 text-[#71817a]" label="Tuition source" /></div>@endif
+                        <a href="{{ route('public.programs.show', ['university' => $program->university->slug, 'program' => $program->slug]) }}" class="group block p-5 sm:p-6">
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                                 <div class="min-w-0">
                                     <p class="text-xs font-bold uppercase tracking-wide text-[#b96748]">{{ $program->level }} @if($program->field)· {{ $program->field }}@endif</p>
@@ -38,10 +59,6 @@
                                 <div class="shrink-0 sm:text-right">
                                     <p class="text-[11px] font-semibold uppercase tracking-wide text-[#91a097]">Tuition estimate</p>
                                     <p class="mt-1 text-sm font-bold text-[#345c50]">
-                                        @php
-                                            $annualMin = $program->tuition_per_year_min ?? ($program->tuition_per_semester_min !== null && $program->semesters_per_year ? $program->tuition_per_semester_min * $program->semesters_per_year : null);
-                                            $annualMax = $program->tuition_per_year_max ?? ($program->tuition_per_semester_max !== null && $program->semesters_per_year ? $program->tuition_per_semester_max * $program->semesters_per_year : null);
-                                        @endphp
                                         @if ($annualMin !== null || $annualMax !== null)
                                             {{ $program->university->country?->currency ? $program->university->country->currency . ' ' : '' }}{{ $annualMin !== null ? number_format($annualMin) : '—' }}–{{ $annualMax !== null ? number_format($annualMax) : '—' }} <span class="font-normal text-[#819087]">/ year</span>
                                         @else
@@ -59,10 +76,13 @@
                                 @foreach ($program->intake_months ?? [] as $intake)<span class="rounded-full bg-[#edf4eb] px-2.5 py-1">{{ $intake }}</span>@endforeach
                             </div>
                         </a>
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#eeeee8] px-5 py-3 sm:px-6"><p class="text-xs text-[#71817a]">Save up to three programs to compare.</p><button type="button" data-program="{{ json_encode($shortlistData) }}" x-on:click.stop="$store.programShortlist.toggle(JSON.parse($el.dataset.program))" x-bind:aria-pressed="$store.programShortlist.has({{ $program->id }})" x-text="$store.programShortlist.has({{ $program->id }}) ? 'Remove from shortlist' : 'Add to shortlist'" class="rounded-lg border border-[#b9d8c9] bg-[#f3f8f2] px-3.5 py-2 text-xs font-bold text-[#174f46] transition hover:bg-[#e3f0e7]"></button></div>
+                        </article>
                     @empty
                         <div class="rounded-2xl border border-dashed border-[#d5ddd2] bg-white px-6 py-12 text-center"><h3 class="font-bold">No programs match those filters</h3><p class="mt-2 text-sm text-[#71817a]">Try a different destination or clear a filter.</p><a href="{{ route('public.programs.index') }}" class="mt-4 inline-flex rounded-xl border border-[#d5ddd2] px-4 py-2 text-sm font-semibold">Clear filters</a></div>
                     @endforelse
                 </div>
+                <p x-text="$store.programShortlist.status" aria-live="polite" class="mt-3 text-sm font-semibold text-[#174f46]"></p>
                 @if($programs->hasPages())<nav class="mt-6" aria-label="Program result pages">{{ $programs->links() }}</nav>@endif
             </section>
         </div>

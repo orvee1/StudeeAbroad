@@ -92,6 +92,18 @@
 
                 <div>
                     <p class="px-3 pb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-slate-400">Website content</p>
+                    <a href="{{ route('admin.events.index') }}" @class(['group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition duration-150', 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-100' => request()->routeIs('admin.events.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-950' => !request()->routeIs('admin.events.*')]) @if(request()->routeIs('admin.events.*')) aria-current="page" @endif>
+                        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('admin.events.*') ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path stroke-linecap="round" d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>
+                        <span>Events &amp; community</span>
+                    </a>
+                    <a href="{{ route('admin.content_reviews.index') }}" @class(['group mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition duration-150', 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-100' => request()->routeIs('admin.content_reviews.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-950' => !request()->routeIs('admin.content_reviews.*')]) @if(request()->routeIs('admin.content_reviews.*')) aria-current="page" @endif>
+                        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('admin.content_reviews.*') ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.25a1.5 1.5 0 0 1 1-1.5ZM14 4v4h4M9 12h6M9 16h6"/></svg>
+                        <span>Sources &amp; review dates</span>
+                    </a>
+                    <a href="{{ route('study_resources.index') }}" @class(['group mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition duration-150', 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-100' => request()->routeIs('study_resources.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-950' => !request()->routeIs('study_resources.*')]) @if(request()->routeIs('study_resources.*')) aria-current="page" @endif>
+                        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('study_resources.*') ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 16 5-4 3.5 3 3-2.5 4 3M9 9h.01"/><path stroke-linecap="round" d="M7 2.75v3.5M17 2.75v3.5"/></svg>
+                        <span>Infographics &amp; videos</span>
+                    </a>
                     <a href="{{ route('home_slides.index') }}" @class(['group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition duration-150', 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-100' => request()->routeIs('home_slides.*'), 'text-slate-600 hover:bg-slate-50 hover:text-slate-950' => !request()->routeIs('home_slides.*')]) @if(request()->routeIs('home_slides.*')) aria-current="page" @endif>
                         <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('home_slides.*') ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m5 17 4.5-4.5 3 3 2.5-2.5 4 4"/></svg>
                         <span>Homepage slider</span>
@@ -215,6 +227,9 @@
                     </div>
                     <div>
                         <p class="px-3 pb-1.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-slate-400">Website content</p>
+                        <a href="{{ route('admin.events.index') }}" @class(['block rounded-xl px-3 py-2.5 text-sm font-bold transition', 'bg-emerald-50 text-emerald-900' => request()->routeIs('admin.events.*'), 'text-slate-600 hover:bg-slate-50' => !request()->routeIs('admin.events.*')])>Events &amp; community</a>
+                        <a href="{{ route('admin.content_reviews.index') }}" @class(['mt-1 block rounded-xl px-3 py-2.5 text-sm font-bold transition', 'bg-emerald-50 text-emerald-900' => request()->routeIs('admin.content_reviews.*'), 'text-slate-600 hover:bg-slate-50' => !request()->routeIs('admin.content_reviews.*')])>Sources &amp; review dates</a>
+                        <a href="{{ route('study_resources.index') }}" @class(['mt-1 block rounded-xl px-3 py-2.5 text-sm font-bold transition', 'bg-emerald-50 text-emerald-900' => request()->routeIs('study_resources.*'), 'text-slate-600 hover:bg-slate-50' => !request()->routeIs('study_resources.*')])>Infographics &amp; videos</a>
                         <a href="{{ route('home_slides.index') }}" @class(['block rounded-xl px-3 py-2.5 text-sm font-bold transition', 'bg-emerald-50 text-emerald-900' => request()->routeIs('home_slides.*'), 'text-slate-600 hover:bg-slate-50' => !request()->routeIs('home_slides.*')])>Homepage slider</a>
                     </div>
                     <div>

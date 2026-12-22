@@ -104,4 +104,19 @@ class University extends Model
             'university_id'
         );
     }
+
+    public function infoReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'university');
+    }
+
+    public function costReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'university_cost');
+    }
+
+    public function scholarshipReview()
+    {
+        return $this->hasOne(ContentReview::class, 'content_key', 'id')->where('content_type', 'scholarship');
+    }
 }

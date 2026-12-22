@@ -99,12 +99,13 @@
         </label>
     </div>
 
-    <div class="flex items-end gap-2">
+    <div class="flex flex-col gap-2">
         <label class="inline-flex items-center gap-2">
             <input type="checkbox" name="scholarship_available" value="1" class="rounded border-slate-300"
                 @checked((bool) old('scholarship_available', $university?->scholarship_available ?? false))>
             <span class="text-sm font-medium">Scholarship Available</span>
         </label>
+        <p class="text-xs leading-5 text-slate-500">Mark this only after confirming the university offers scholarship support. The public finder will not imply a guaranteed award.</p>
     </div>
 </div>
 

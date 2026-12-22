@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
@@ -60,11 +61,16 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
+        $featuredGuides = collect(config('bangladesh_guides.articles', []))
+            ->where('featured_home', true)
+            ->take(3)
+            ->values();
+
         $stats = [
-            'countries'    => Country::where('is_active', true)->count(),
+            'countries' => Country::where('is_active', true)->count(),
             'universities' => University::where('is_active', true)->count(),
-            'programs'     => UniversityProgram::where('is_active', true)->count(),
-            'support'      => '1:1',
+            'programs' => UniversityProgram::where('is_active', true)->count(),
+            'support' => '1:1',
         ];
 
         return view('client.home', compact(
@@ -73,6 +79,7 @@ class HomeController extends Controller
             'featuredUniversities',
             'successStories',
             'heroSlides',
+            'featuredGuides',
             'stats'
         ));
     }

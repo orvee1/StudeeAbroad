@@ -90,7 +90,7 @@
         @endunless
         <div class="sm:col-span-2">
             <label for="enquiry-message" class="text-sm font-semibold text-[#52665f]">{{ $source === 'contact' ? 'Your message' : 'What would you like help with?' }} @unless($source === 'contact')<span class="font-normal text-[#819087]">(optional)</span>@endunless</label>
-            <textarea id="enquiry-message" name="message" rows="3" maxlength="2000" @required($source === 'contact') class="mt-1.5 w-full rounded-xl border-[#dfe5df] focus:border-[#4e8273] focus:ring-[#4e8273]">{{ old('message') }}</textarea>
+            <textarea id="enquiry-message" name="message" rows="3" maxlength="2000" @required($source === 'contact') class="mt-1.5 w-full rounded-xl border-[#dfe5df] focus:border-[#4e8273] focus:ring-[#4e8273]">{{ old('message', request()->query('topic') === 'student-ambassador' ? 'I would like to learn about student ambassador opportunities.' : '') }}</textarea>
         </div>
         <div class="sm:col-span-2">
             <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#174f46] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103e37]">{{ $source === 'contact' ? 'Send message' : 'Request guidance' }} <span aria-hidden="true">→</span></button>

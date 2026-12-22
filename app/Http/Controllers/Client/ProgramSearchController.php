@@ -31,7 +31,7 @@ class ProgramSearchController extends Controller
                     $university->where('country_id', $filters['country_id']);
                 }
             })
-            ->with(['university.country:id,name,slug,currency', 'university.state:id,name', 'university.city:id,name']);
+            ->with(['university.country:id,name,slug,currency', 'university.state:id,name', 'university.city:id,name', 'infoReview', 'costReview']);
 
         if (! empty($filters['q'])) {
             $term = trim($filters['q']);
@@ -54,14 +54,14 @@ class ProgramSearchController extends Controller
 
         if (isset($filters['tuition_min'])) {
             $query->whereRaw(
-                'COALESCE(tuition_per_year_max, tuition_per_semester_max * semesters_per_year, 999999999) >= ?',
-                [$filters['tuition_min']]
+                'COALESCE(tuition_per_year_max, tuition_per_semester_max * semesters_per_year, tuition_per_year_min, tuition_per_semester_min * semesters_per_year, -1) >= ?',
+                [(int) $filters['tuition_min']]
             );
         }
         if (isset($filters['tuition_max'])) {
             $query->whereRaw(
-                'COALESCE(tuition_per_year_min, tuition_per_semester_min * semesters_per_year, 0) <= ?',
-                [$filters['tuition_max']]
+                'COALESCE(tuition_per_year_min, tuition_per_semester_min * semesters_per_year, tuition_per_year_max, tuition_per_semester_max * semesters_per_year, 999999999) <= ?',
+                [(int) $filters['tuition_max']]
             );
         }
 
