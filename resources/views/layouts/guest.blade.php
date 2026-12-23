@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/exfreelance-logo-mark.png') }}?v=1">
     <title>{{ request()->routeIs('login') ? 'Log in' : 'Create account' }} | {{ config('app.name', 'EXFREELANCE') }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
         <header class="border-b border-[#e8e5db] bg-white">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                    <x-brand-mark />
+                    <x-brand-mark :mark-only="true" />
                     <span><strong class="block text-sm tracking-tight">{{ config('app.name', 'EXFREELANCE') }}</strong><span class="block text-xs text-[#819087]">Your study-abroad guide</span></span>
                 </a>
                 <nav class="flex items-center gap-3 text-sm font-semibold">

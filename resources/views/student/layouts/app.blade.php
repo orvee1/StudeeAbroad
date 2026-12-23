@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/exfreelance-logo-mark.png') }}?v=1">
     <title>@yield('page_title', config('app.name', 'EXFREELANCE') . ' Student Portal')</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
     <aside class="fixed inset-y-0 left-0 z-30 hidden w-[17rem] flex-col border-r border-slate-200/80 bg-white lg:flex">
         <div class="border-b border-slate-100 px-5 py-5">
             <a href="{{ route('student.dashboard') }}" class="flex items-center gap-3 rounded-2xl">
-                <x-brand-mark size="h-11 w-11" class="shadow-md shadow-emerald-900/15" />
+                <x-brand-mark size="h-11 w-11" :mark-only="true" class="shadow-md shadow-emerald-900/15" />
                 <span class="min-w-0"><span class="block truncate text-sm font-extrabold tracking-tight text-slate-950">{{ config('app.name', 'EXFREELANCE') }}</span><span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-[.16em] text-slate-400">Student workspace</span></span>
             </a>
         </div>
@@ -55,7 +55,7 @@
         <header x-data="{ navOpen: false, accountOpen: false }" @keydown.escape.window="navOpen = false; accountOpen = false" class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
             <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6 xl:px-9">
                 <div class="flex min-w-0 items-center gap-3">
-                    <span class="lg:hidden"><x-brand-mark size="h-9 w-9" /></span>
+                    <span class="lg:hidden"><x-brand-mark size="h-9 w-9" :mark-only="true" /></span>
                     <button type="button" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="student-mobile-nav" aria-label="Toggle student navigation" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
                     <div class="min-w-0"><div class="hidden truncate text-[11px] font-semibold text-slate-400 sm:block">@yield('breadcrumb', 'Student / Workspace')</div><h1 class="truncate text-base font-extrabold tracking-tight text-slate-950 sm:mt-0.5 sm:text-xl">@yield('page_title', 'Student Dashboard')</h1></div>
                 </div>

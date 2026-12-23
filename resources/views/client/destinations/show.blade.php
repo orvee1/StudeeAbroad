@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/exfreelance-logo-mark.png') }}?v=1">
     <title>{{ $country->meta_title ?: 'Study in ' . $country->name . ' | ' . config('app.name') }}</title>
     <meta name="description" content="{{ $country->meta_description ?: Str::limit(strip_tags($country->description ?: 'Explore study options, universities, programs and planning information for ' . $country->name . ' from Bangladesh.'), 155) }}">
     <link rel="canonical" href="{{ route('public.destinations.show', $country->slug) }}">

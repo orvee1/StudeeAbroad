@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/exfreelance-logo-mark.png') }}?v=1">
     <title>Admin Login - {{ config('app.name', 'EXFREELANCE') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -18,7 +18,7 @@
     <div class="min-h-screen flex items-center justify-center px-4">
         <div class="w-full max-w-md">
             <a href="{{ route('home') }}" class="flex items-center gap-2 justify-center mb-6">
-                <x-brand-mark />
+                <x-brand-mark :mark-only="true" />
                 <div class="text-center">
                     <div class="text-sm font-semibold">{{ config('app.name', 'EXFREELANCE') }}</div>
                     <div class="text-xs text-slate-500">Admin Panel Login</div>
