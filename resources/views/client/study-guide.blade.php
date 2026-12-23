@@ -12,18 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body id="top" class="brand-theme bg-[#fffaf5] font-sans text-[#142b4a] antialiased">
-    <header class="sticky top-0 z-40 border-b border-[#dce8f1] bg-white/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" aria-label="{{ config('app.name', 'EXFREELANCE') }} home"><x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" /></a>
-            <nav class="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm font-semibold text-[#365d7e]" aria-label="Main navigation">
-                <a href="#journey" class="hover:text-[#0757a6]">Journey</a>
-                <a href="#destinations" class="hover:text-[#0757a6]">Destinations</a>
-                <a href="#budget" class="hover:text-[#0757a6]">Budget planner</a>
-                <a href="#faq" class="hover:text-[#0757a6]">FAQs</a>
-                <a href="{{ route('contact') }}" class="rounded-xl bg-[#0757a6] px-4 py-2.5 text-white transition hover:bg-[#06346e]">Ask a question</a>
-            </nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main>
         <section class="relative isolate overflow-hidden bg-[#102d48] text-white">

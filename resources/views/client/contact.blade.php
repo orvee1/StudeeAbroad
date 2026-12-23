@@ -13,51 +13,7 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body id="top" class="brand-theme bg-[#fffaf5] font-sans text-[#133f39] antialiased">
-    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-[#ebe4d9] bg-[#fffaf5]/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                <x-brand-mark size="h-16 w-64" wrapper-class="rounded-lg ring-0 bg-transparent" />
-            </a>
-            <nav class="hidden items-center gap-3 text-sm font-semibold xl:flex" aria-label="Main navigation">
-                <a href="{{ route('home') }}#destinations" class="home-nav-link">Destinations</a>
-                <a href="{{ route('home') }}#universities" class="home-nav-link">Universities</a>
-                <a href="{{ route('public.programs.index') }}" class="home-nav-link">Programs</a>
-                <a href="{{ route('study-guide') }}" class="home-nav-link">Study guide</a>
-                <a href="{{ route('home') }}#stories" class="home-nav-link">Student stories</a>
-                <a href="{{ route('contact') }}" aria-current="page" class="home-nav-link">Contact us</a>
-            </nav>
-            <div class="hidden items-center gap-3 xl:flex">
-                @auth
-                    <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-2.5 text-sm font-semibold text-white shadow-md">{{ auth()->user()->isAdmin() ? 'Admin dashboard' : 'My dashboard' }}</a>
-                @else
-                    <a href="{{ route('login') }}" class="home-nav-link text-sm font-semibold">Log in</a>
-                    <a href="{{ route('register') }}" class="rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-2.5 text-sm font-semibold text-white shadow-md">Create account</a>
-                @endauth
-            </div>
-            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-navigation" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9e0d8] text-[#0b6158] xl:hidden" aria-label="Toggle navigation">
-                <svg x-show="!open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                <svg x-show="open" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-        <div id="mobile-navigation" x-show="open" x-cloak x-transition class="border-t border-[#ebe4d9] bg-[#fffaf5] px-4 py-4 xl:hidden">
-            <nav class="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-medium" aria-label="Mobile navigation">
-                <a @click="open = false" href="{{ route('home') }}#destinations" class="home-nav-link">Destinations</a>
-                <a @click="open = false" href="{{ route('home') }}#universities" class="home-nav-link">Universities</a>
-                <a @click="open = false" href="{{ route('public.programs.index') }}" class="home-nav-link">Programs</a>
-                <a @click="open = false" href="{{ route('study-guide') }}" class="home-nav-link">Study guide</a>
-                <a @click="open = false" href="{{ route('home') }}#stories" class="home-nav-link">Student stories</a>
-                <a @click="open = false" href="{{ route('contact') }}" aria-current="page" class="home-nav-link">Contact us</a>
-                <div class="mt-3 flex gap-3 border-t border-[#ebe4d9] pt-3">
-                    @auth
-                        <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="w-full rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-3 text-center font-semibold text-white">{{ auth()->user()->isAdmin() ? 'Admin dashboard' : 'My dashboard' }}</a>
-                    @else
-                        <a href="{{ route('login') }}" class="home-nav-link flex-1 justify-center font-semibold">Log in</a>
-                        <a href="{{ route('register') }}" class="flex-1 rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-3 text-center font-semibold text-white">Create account</a>
-                    @endauth
-                </div>
-            </nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main>
         <section class="border-b border-[#ebe4d9] bg-[radial-gradient(ellipse_at_10%_15%,rgba(211,241,226,.8),transparent_38%),radial-gradient(ellipse_at_92%_8%,rgba(255,222,202,.65),transparent_35%)]">

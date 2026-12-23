@@ -11,14 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="brand-theme min-h-screen bg-[#fffaf5] font-sans text-[#133f39] antialiased">
-    <header class="border-b border-[#ebe4d9] bg-white/90">
-        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-            <a href="{{ route('home') }}" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                <x-brand-mark size="h-12 w-48" wrapper-class="rounded-lg ring-0 bg-transparent" />
-            </a>
-            <a href="{{ route('home') }}#enquiry" class="text-sm font-semibold text-[#0757a6] hover:text-[#142b4a]">Back to home</a>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         <div class="mx-auto max-w-3xl">

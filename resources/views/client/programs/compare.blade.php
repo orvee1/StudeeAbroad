@@ -8,12 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body x-data class="brand-theme bg-[#fbf9f4] font-sans text-[#183b36] antialiased">
-    <header class="border-b border-[#e8e5db] bg-white">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-3"><x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" /></a>
-            <nav class="flex flex-wrap items-center gap-3 text-sm" aria-label="Program comparison navigation"><a href="{{ route('public.programs.index') }}" class="font-semibold text-[#52665f]">Browse programs</a><a href="{{ route('study-guide') }}" class="font-semibold text-[#52665f]">Study guide</a></nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <nav class="text-sm text-[#819087]" aria-label="Breadcrumb"><a href="{{ route('home') }}" class="hover:text-[#174f46]">Home</a><span class="mx-2">/</span><a href="{{ route('public.programs.index') }}" class="hover:text-[#174f46]">Programs</a><span class="mx-2">/</span><span>Compare</span></nav>

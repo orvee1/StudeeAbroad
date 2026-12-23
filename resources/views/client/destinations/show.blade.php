@@ -33,12 +33,7 @@
         ['question' => 'Where can I check current visa requirements?', 'answer' => 'Visa rules and financial requirements can change. Use the official government links on this page and confirm how they apply to your own circumstances.'],
     ]);
 @endphp
-<header class="border-b border-[#dce8f1] bg-white">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3" aria-label="{{ config('app.name', 'EXFREELANCE') }} home"><x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" /><span class="hidden text-xs text-[#58718a] sm:block">Study abroad guidance</span></a>
-        <nav class="flex items-center gap-3 text-sm font-semibold text-[#365d7e]" aria-label="Destination navigation"><a href="{{ route('study-guide') }}" class="hidden hover:text-[#0757a6] sm:inline">Study guide</a><a href="{{ route('public.programs.index', ['country_id' => $country->id]) }}" class="hidden hover:text-[#0757a6] sm:inline">Programs</a><a href="{{ route('contact') }}" class="rounded-xl bg-[#ef8b22] px-4 py-2.5 text-[#142b4a] transition hover:bg-[#ffa54e]">Talk to our team</a></nav>
-    </div>
-</header>
+<x-public-navigation />
 <main>
     <section class="relative isolate overflow-hidden bg-[#102d48] text-white">
         <div class="pointer-events-none absolute -right-24 -top-36 h-[34rem] w-[34rem] rounded-full border border-white/10" aria-hidden="true"></div>

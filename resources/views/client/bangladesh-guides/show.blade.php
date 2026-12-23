@@ -8,12 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body id="top" class="brand-theme bg-[#fffaf5] font-sans text-[#142b4a] antialiased">
-    <header class="border-b border-[#e8e5dc] bg-white">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" aria-label="{{ config('app.name', 'EXFREELANCE') }} home"><x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" /></a>
-            <nav class="flex flex-wrap items-center gap-3 text-sm font-semibold" aria-label="Article navigation"><a href="{{ route('bd-guides.index') }}" class="text-[#365d7e] hover:text-[#0757a6]">সব গাইড</a><a href="{{ route('public.programs.index') }}" class="text-[#365d7e] hover:text-[#0757a6]">Programs</a><a href="{{ route('contact') }}" class="rounded-xl bg-[#ef8b22] px-4 py-2.5 text-[#142b4a] transition hover:bg-[#ffa54e]">Talk to our team</a></nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main>
         <section class="bg-[#102d48] text-white">

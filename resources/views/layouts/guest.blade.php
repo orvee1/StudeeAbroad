@@ -12,19 +12,7 @@
 </head>
 <body class="brand-theme min-h-screen bg-[#fbf9f4] font-sans text-[#183b36] antialiased">
     <div class="flex min-h-screen flex-col">
-        <header class="border-b border-[#e8e5db] bg-white">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-                <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                    <x-brand-mark :mark-only="true" />
-                    <span><strong class="block text-sm tracking-tight">{{ config('app.name', 'EXFREELANCE') }}</strong><span class="block text-xs text-[#819087]">Your study-abroad guide</span></span>
-                </a>
-                <nav class="flex items-center gap-3 text-sm font-semibold">
-                    <a href="{{ route('search') }}" class="hidden rounded-lg px-3 py-2 text-[#52665f] hover:bg-[#f7f8f3] sm:inline-flex">Universities</a>
-                    <a href="{{ route('public.programs.index') }}" class="hidden rounded-lg px-3 py-2 text-[#52665f] hover:bg-[#f7f8f3] sm:inline-flex">Programs</a>
-                    <a href="{{ route('home') }}" class="rounded-xl border border-[#dfe5df] px-3 py-2 text-[#174f46] hover:bg-[#f7f8f3]">Home</a>
-                </nav>
-            </div>
-        </header>
+        <x-public-navigation />
 
         <main class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
             <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#e5e5dc] bg-white shadow-[0_25px_70px_-45px_rgba(24,59,54,.35)] md:grid-cols-[.9fr_1.1fr]">

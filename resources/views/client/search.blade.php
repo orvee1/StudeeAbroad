@@ -10,23 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body id="top" class="brand-theme min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ config('app.name') }} home">
-                <x-brand-mark size="h-16 w-64" wrapper-class="rounded-lg ring-0 bg-transparent" />
-            </a>
-            <nav class="flex items-center gap-2 sm:gap-3" aria-label="Main navigation">
-                <a href="{{ route('home') }}" class="hidden rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex">Home</a>
-                <a href="{{ route('public.programs.index') }}" class="hidden rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 md:inline-flex">Programs</a>
-                @guest
-                    <a href="{{ route('login') }}" class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Log in</a>
-                    <a href="{{ route('register') }}" class="rounded-xl bg-[#174f46] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#103e37]">Create account</a>
-                @else
-                    <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="rounded-xl bg-[#174f46] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#103e37]">My dashboard</a>
-                @endguest
-            </nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <div class="mb-8 max-w-3xl">

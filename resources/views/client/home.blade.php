@@ -27,83 +27,7 @@
         };
     @endphp
 
-    <header x-data="{ open: false, moreOpen: false }" @keydown.escape.window="open = false; moreOpen = false" class="sticky top-0 z-40 border-b border-[#ebe4d9] bg-[#fffaf5]/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8 2xl:max-w-[1440px] 2xl:gap-6">
-            <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                <x-brand-mark size="h-16 w-64" wrapper-class="rounded-lg ring-0 bg-transparent" />
-            </a>
-
-            <nav class="hidden shrink-0 items-center gap-3 text-sm font-semibold 2xl:flex 2xl:gap-4" aria-label="Main navigation">
-                <a href="#destinations" class="home-nav-link whitespace-nowrap">Destinations</a>
-                <a href="#universities" class="home-nav-link whitespace-nowrap">Universities</a>
-                <a href="{{ route('study-guide') }}" class="home-nav-link whitespace-nowrap">Study guide</a>
-                <a href="{{ route('public.programs.index') }}" class="home-nav-link whitespace-nowrap">Programs</a>
-                <div class="relative" @click.outside="moreOpen = false">
-                    <button type="button" @click="moreOpen = !moreOpen" :aria-expanded="moreOpen.toString()" aria-haspopup="menu" aria-controls="more-navigation" class="home-nav-link whitespace-nowrap gap-1">
-                        More
-                        <svg class="h-3.5 w-3.5 transition" :class="moreOpen && 'rotate-180'" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
-                    </button>
-                    <div id="more-navigation" x-cloak x-show="moreOpen" x-transition role="menu" class="absolute left-0 top-full z-50 mt-2 w-52 rounded-2xl border border-[#dce8f1] bg-white p-2 shadow-xl shadow-[#142b4a]/10">
-                        <a role="menuitem" @click="moreOpen = false" href="#services" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#365d7e] transition hover:bg-[#eef7ff] hover:text-[#0757a6]">Our services</a>
-                        <a role="menuitem" @click="moreOpen = false" href="#stories" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#365d7e] transition hover:bg-[#eef7ff] hover:text-[#0757a6]">Student stories</a>
-                        <a role="menuitem" @click="moreOpen = false" href="{{ route('events.index') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#365d7e] transition hover:bg-[#eef7ff] hover:text-[#0757a6]">Events &amp; community</a>
-                        <a role="menuitem" @click="moreOpen = false" href="{{ route('bd-guides.index') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#365d7e] transition hover:bg-[#eef7ff] hover:text-[#0757a6]">Bangladesh student guides</a>
-                        <a role="menuitem" @click="moreOpen = false" href="{{ route('contact') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#365d7e] transition hover:bg-[#eef7ff] hover:text-[#0757a6]">Contact us</a>
-                    </div>
-                </div>
-            </nav>
-
-            <div class="hidden shrink-0 items-center gap-3 2xl:flex">
-                @auth
-                    <a href="#enquiry" class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#ef8b22] px-3.5 py-2.5 text-sm font-bold text-[#142b4a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d96a18] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef8b22] focus-visible:ring-offset-2">
-                        Talk with our team
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-8 8 2.7-3H17a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7a3 3 0 0 0 1 2.3V20Z"/></svg>
-                    </a>
-                    <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="whitespace-nowrap rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#0757a6]/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0aa9cf] focus-visible:ring-offset-2">{{ auth()->user()->isAdmin() ? 'Admin dashboard' : 'My dashboard' }}</a>
-                @else
-                    <a href="#enquiry" class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#ef8b22] px-3.5 py-2.5 text-sm font-bold text-[#142b4a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d96a18] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef8b22] focus-visible:ring-offset-2">
-                        Talk with our team
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-8 8 2.7-3H17a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7a3 3 0 0 0 1 2.3V20Z"/></svg>
-                    </a>
-                    <a href="{{ route('login') }}" class="home-nav-link whitespace-nowrap text-sm font-semibold">Log in</a>
-                    <a href="{{ route('register') }}" class="whitespace-nowrap rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#0757a6]/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0aa9cf] focus-visible:ring-offset-2">Create account</a>
-                @endauth
-            </div>
-
-            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-navigation" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9e0d8] text-[#0b6158] 2xl:hidden" aria-label="Toggle navigation">
-                <svg x-show="!open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                <svg x-show="open" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-
-        <div id="mobile-navigation" x-show="open" x-cloak x-transition class="border-t border-[#ebe4d9] bg-[#fffaf5] px-4 py-4 2xl:hidden">
-            <nav class="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-medium" aria-label="Mobile navigation">
-                    <a @click="open = false" href="#destinations" class="home-nav-link">Destinations</a>
-                    <a @click="open = false" href="#universities" class="home-nav-link">Universities</a>
-                    <a @click="open = false" href="#services" class="home-nav-link">Our services</a>
-                    <a @click="open = false" href="{{ route('study-guide') }}" class="home-nav-link">Study guide</a>
-                    <a @click="open = false" href="{{ route('events.index') }}" class="home-nav-link">Events &amp; community</a>
-                    <a @click="open = false" href="{{ route('bd-guides.index') }}" class="home-nav-link">Bangladesh student guides</a>
-                    <a @click="open = false" href="{{ route('public.programs.index') }}" class="home-nav-link">Programs</a>
-                    <a @click="open = false" href="#stories" class="home-nav-link">Student stories</a>
-                    <a @click="open = false" href="{{ route('contact') }}" class="home-nav-link">Contact us</a>
-                <div class="mt-3 border-t border-[#ebe4d9] pt-3">
-                    <a @click="open = false" href="#enquiry" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#ef8b22] px-4 py-3 text-center font-bold text-[#142b4a] shadow-sm transition hover:bg-[#d96a18]">
-                        Talk with our team
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-8 8 2.7-3H17a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7a3 3 0 0 0 1 2.3V20Z"/></svg>
-                    </a>
-                </div>
-                <div class="mt-2 flex gap-3">
-                    @auth
-                        <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="w-full rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-3 text-center font-semibold text-white shadow-md shadow-[#0757a6]/20">{{ auth()->user()->isAdmin() ? 'Admin dashboard' : 'My dashboard' }}</a>
-                    @else
-                        <a href="{{ route('login') }}" class="home-nav-link flex-1 justify-center font-semibold">Log in</a>
-                        <a href="{{ route('register') }}" class="flex-1 rounded-xl bg-gradient-to-r from-[#142b4a] via-[#0757a6] to-[#0aa9cf] px-4 py-3 text-center font-semibold text-white shadow-md shadow-[#0757a6]/20">Create account</a>
-                    @endauth
-                </div>
-            </nav>
-        </div>
-    </header>
+    <x-public-navigation />
 
     <main>
         @php($heroSlides = $heroSlides ?? collect())
@@ -272,7 +196,7 @@
             </div>
         </section>
 
-        <section id="destinations" class="border-y border-[#e5ebe5] bg-[#f3f8f2]">
+        <section id="destinations" class="scroll-mt-24 border-y border-[#e5ebe5] bg-[#f3f8f2]">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-[#d96545]">Go where you can grow</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-[#133f39] sm:text-4xl">Explore destinations</h2><p class="mt-3 max-w-xl text-sm leading-6 text-[#60736d]">Start with a country. Find universities, cities and programs that match your plans.</p></div><div class="flex flex-wrap gap-3"><a href="{{ route('destinations.compare') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#198b54]/25 bg-white px-4 py-2.5 text-sm font-bold text-[#126b40] shadow-sm transition hover:bg-[#f3f8f2]">Compare destinations <span aria-hidden="true">→</span></a><a href="{{ route('search') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#198b54] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#126b40] focus:outline-none focus:ring-2 focus:ring-[#198b54] focus:ring-offset-2">Browse all universities <span aria-hidden="true">→</span></a></div></div>
                 <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -318,7 +242,7 @@
             </div>
         </section>
 
-        <section id="stories" class="border-y border-[#e5ebe5] bg-[#f3f8f2]">
+        <section id="stories" class="scroll-mt-24 border-y border-[#e5ebe5] bg-[#f3f8f2]">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
                 <div class="max-w-2xl"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#d96545]">From students, for students</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-[#133f39] sm:text-4xl">Every journey has a story.</h2><p class="mt-3 text-sm leading-6 text-[#60736d]">A little perspective from students who have taken their next step.</p></div>
                 <div class="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

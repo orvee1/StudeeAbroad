@@ -7,22 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body id="top" x-data class="brand-theme bg-[#fbf9f4] font-sans text-[#183b36] antialiased">
-    <header class="sticky top-0 z-40 border-b border-[#e8e5db] bg-white">
-        <div class="mx-auto flex min-h-20 w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center" aria-label="{{ config('app.name', 'EXFREELANCE') }} home">
-                <x-brand-mark size="h-14 w-56" wrapper-class="rounded-lg ring-0 bg-transparent" />
-            </a>
-            <nav class="ml-auto flex flex-wrap items-center justify-end gap-3 text-sm font-semibold sm:gap-5" aria-label="Program navigation">
-                <a href="{{ route('search') }}" class="text-[#52665f] transition hover:text-[#174f46]">Universities</a>
-                <a href="{{ route('public.programs.compare') }}" x-bind:href="$store.programShortlist.compareUrl('{{ route('public.programs.compare', [], false) }}')" class="rounded-xl border border-[#cfe0d7] px-3 py-2 text-[#174f46] transition hover:bg-[#f3f8f2]">Compare <span x-text="$store.programShortlist.items.length + ' / 3'"></span></a>
-                @auth
-                    <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('student.dashboard') }}" class="rounded-xl bg-[#174f46] px-4 py-2.5 text-white">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" class="text-[#52665f] transition hover:text-[#174f46]">Log in</a>
-                @endauth
-            </nav>
-        </div>
-    </header>
+    <x-public-navigation />
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <div class="mt-6 max-w-3xl"><p class="text-xs font-bold uppercase tracking-[.16em] text-[#b96748]">Find your subject</p><h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Explore study programs</h1><p class="mt-4 text-base leading-7 text-[#687871]">Compare degree level, destination, tuition and intake using programs currently listed in our university directory.</p></div>
         <div class="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_1fr]">
